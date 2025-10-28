@@ -1,0 +1,157 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-10-28T16:49:19.476Z",
+    "end": "2025-10-28T16:49:26.024Z",
+    "duration": 6548,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "fe866bba-10fa-40f5-b03d-7cf85b609041",
+      "title": "",
+      "fullFile": "C:\\Users\\Kania\\bootcampqa\\sesi10_kania\\tests\\test_sesi10.js",
+      "file": "\\tests\\test_sesi10.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "f25c6366-abb3-4bc9-9189-e8552f47c061",
+          "title": "Saucedemo Automation - Login & Sort A-Z",
+          "fullFile": "C:\\Users\\Kania\\bootcampqa\\sesi10_kania\\tests\\test_sesi10.js",
+          "file": "\\tests\\test_sesi10.js",
+          "beforeHooks": [
+            {
+              "title": "\"before each\" hook in \"Saucedemo Automation - Login & Sort A-Z\"",
+              "fullTitle": "Saucedemo Automation - Login & Sort A-Z \"before each\" hook in \"Saucedemo Automation - Login & Sort A-Z\"",
+              "timedOut": false,
+              "duration": 1777,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "console.log('--- Mulai ---');\ndriver = await new Builder().forBrowser('chrome').build();\nawait driver.get('https://www.saucedemo.com/');\n// login di awal tiap test\nawait driver.findElement(By.id('user-name')).sendKeys('standard_user');\nawait driver.findElement(By.id('password')).sendKeys('secret_sauce');\nawait driver.findElement(By.id('login-button')).click();\nawait driver.wait(until.urlContains('inventory.html'), 10000);",
+              "err": {},
+              "uuid": "919fabc8-fa7f-472d-b1e6-55a28c9ac9ac",
+              "parentUUID": "f25c6366-abb3-4bc9-9189-e8552f47c061",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after each\" hook in \"Saucedemo Automation - Login & Sort A-Z\"",
+              "fullTitle": "Saucedemo Automation - Login & Sort A-Z \"after each\" hook in \"Saucedemo Automation - Login & Sort A-Z\"",
+              "timedOut": false,
+              "duration": 70,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "console.log('--- Test selesai, tutup browser ---');\nawait driver.quit();",
+              "err": {},
+              "uuid": "7990a1ef-d18b-4434-b56e-01f3c15e39c3",
+              "parentUUID": "f25c6366-abb3-4bc9-9189-e8552f47c061",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Sukses Login",
+              "fullTitle": "Saucedemo Automation - Login & Sort A-Z Sukses Login",
+              "timedOut": false,
+              "duration": 17,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const currentUrl = await driver.getCurrentUrl();\nassert.ok(currentUrl.includes('inventory.html'), 'Login gagal!');",
+              "err": {},
+              "uuid": "0b9de91d-9287-4945-a364-e46f09b7e1e0",
+              "parentUUID": "f25c6366-abb3-4bc9-9189-e8552f47c061",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Urutkan Produk dari A-Z",
+              "fullTitle": "Saucedemo Automation - Login & Sort A-Z Urutkan Produk dari A-Z",
+              "timedOut": false,
+              "duration": 123,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const sortSelect = await driver.findElement(By.className('product_sort_container'));\nconst select = new Select(sortSelect);\nawait select.selectByValue('az');\nconst items = await driver.findElements(By.className('inventory_item_name'));\nconst names = [];\nfor (let item of items) {\n  names.push(await item.getText());\n}\nconst sortedNames = [...names].sort();\nassert.deepStrictEqual(names, sortedNames, 'Produk tidak terurut A-Z!');",
+              "err": {},
+              "uuid": "0fbcc6da-1efa-4ef3-84a7-cf423997251f",
+              "parentUUID": "f25c6366-abb3-4bc9-9189-e8552f47c061",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "0b9de91d-9287-4945-a364-e46f09b7e1e0",
+            "0fbcc6da-1efa-4ef3-84a7-cf423997251f"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 140,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.4"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.0"
+    }
+  }
+}
